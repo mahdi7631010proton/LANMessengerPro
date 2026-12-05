@@ -1,0 +1,4 @@
+# SoftRose Messenger has NO runtime dependencies: it is built entirely on
+# the Python standard library. The package below is only needed to create the
+# standalone Windows executable with build.bat.
+pyinstaller>=6.11,<7
