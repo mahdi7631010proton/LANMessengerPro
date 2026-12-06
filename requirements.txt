@@ -1,4 +1,15 @@
-# SoftRose Messenger has NO runtime dependencies: it is built entirely on
-# the Python standard library. The package below is only needed to create the
-# standalone Windows executable with build.bat.
-pyinstaller>=6.11,<7
+# LAN Messenger Pro — dependencies
+#
+# Runtime now needs one vetted crypto library for TLS 1.3 + Ed25519 device
+# identity. Everything else still uses the Python standard library.
+cryptography>=42.0.0,<46
+
+# Build-only tool (packaging the Windows executable).
+pyinstaller>=6.6,<7
+
+# Tools used for tests and CI only; not needed to run the app.
+cryptography>=42.0.0,<46
+pytest>=8.0
+pytest-asyncio>=0.23
+ruff>=0.5
+mypy>=1.10

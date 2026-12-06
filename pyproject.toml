@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lan-messenger-pro"
+version = "2.0.0"
+description = "Serverless, encrypted LAN messenger for Windows"
+requires-python = ">=3.11"
+dependencies = ["cryptography>=42.0.0,<46"]
+classifiers = ["Private :: Do Not Upload"]
+
+[tool.setuptools]
+packages = ["softrose", "softrose.net"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+filterwarnings = ["ignore::DeprecationWarning"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+exclude = ["build", "dist", "softrose/web"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+warn_unused_ignores = true
+check_untyped_defs = false
+exclude = "(build|dist|tests)"
