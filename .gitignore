@@ -1,0 +1,35 @@
+Python
+pycache/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+Build output
+build/
+dist/
+*.spec
+
+Tests and tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+Local data that must never be published
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+config.json
+config.broken.json
+identity/
+device-key.pem
+device-cert.pem
+
+Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
