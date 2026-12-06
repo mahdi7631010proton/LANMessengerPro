@@ -1,0 +1,10 @@
+LAN Messenger Pro — development and CI dependencies
+#
+Install with:  pip install -r requirements-dev.txt
+Includes the runtime/build deps plus test and lint tooling.
+-r requirements.txt
+
+pytest>=8.0
+pytest-asyncio>=0.23
+ruff>=0.5
+mypy>=1.10
