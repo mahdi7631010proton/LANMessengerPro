@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark" translate="no">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="google" content="notranslate" />
+  <meta name="referrer" content="no-referrer" />
+  <title>LAN Messenger Pro</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/static/css/app.css" />
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-logo" viewBox="0 0 32 32">
+      <path d="M7.5 7h17a2.5 2.5 0 0 1 2.5 2.5v9A2.5 2.5 0 0 1 24.5 21H16l-5.5 4.2V21H7.5A2.5 2.5 0 0 1 5 18.5v-9A2.5 2.5 0 0 1 7.5 7z"/>
+      <path d="M11.4 16.4 16 11.9l4.6 4.5"/>
+      <circle cx="16" cy="11.9" r="1.7" class="node"/>
+      <circle cx="11.4" cy="16.4" r="1.4" class="node"/>
+      <circle cx="20.6" cy="16.4" r="1.4" class="node"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21.5 2.5 10.8 13.2"/><path d="M21.5 2.5 14.7 21.4l-3.9-8.2-8.2-3.9z"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><path d="M20.4 11.1 11.2 20.3a5.6 5.6 0 0 1-7.9-7.9l9.2-9.2a3.7 3.7 0 0 1 5.3 5.3l-9.2 9.2a1.85 1.85 0 0 1-2.6-2.6l8.4-8.4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-checks" viewBox="0 0 24 24"><path d="M18 6 7.5 16.5 3 12"/><path d="M22 8.5 12.2 18.3l-1.6-1.6"/></symbol>
+    <symbol id="i-mega" viewBox="0 0 24 24"><path d="M3 10.5v3a1 1 0 0 0 1 1h2l4.5 4.5a1 1 0 0 0 1.7-.7V5.7A1 1 0 0 0 10.5 5L6 9.5H4a1 1 0 0 0-1 1z"/><path d="M17 8.5a5 5 0 0 1 0 7"/><path d="M20 6a9 9 0 0 1 0 12"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h3.2l2 2.5h7.8A2.5 2.5 0 0 1 21 10v7.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v3.5A2.5 2.5 0 0 1 18.5 21h-13A2.5 2.5 0 0 1 3 18.5V15"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M12 15V3"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2.5H7A2.5 2.5 0 0 0 4.5 5v14A2.5 2.5 0 0 0 7 21.5h10A2.5 2.5 0 0 0 19.5 19V8z"/><path d="M14 2.5V8h5.5"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="9.8" r="1.6"/><path d="M4.2 17.2 9.4 12l3.4 3.3 2.7-2.4 4.3 4"/></symbol>
+    <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5.2a3.5 3.5 0 0 1 0 5.6"/><path d="M17.5 14.2A6.5 6.5 0 0 1 21.5 20"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.5 8.5a15 15 0 0 1 19 0"/><path d="M5.5 12a10.5 10.5 0 0 1 13 0"/><path d="M8.5 15.5a6 6 0 0 1 7 0"/><circle cx="12" cy="19" r="1.4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M6.5 7l.8 12A2 2 0 0 0 9.3 21h5.4a2 2 0 0 0 2-1.9l.8-12"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L20 8a2.83 2.83 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4.5V11h-6.5"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 5.8v5.4c0 4.3 2.9 8.2 7 9.8 4.1-1.6 7-5.5 7-9.8V5.8z"/><path d="M9.2 12.1 11.2 14l3.6-3.8"/></symbol>
+    <symbol id="i-shield-alert" viewBox="0 0 24 24"><path d="M12 3 5 5.8v5.4c0 4.3 2.9 8.2 7 9.8 4.1-1.6 7-5.5 7-9.8V5.8z"/><path d="M12 8.6v4"/><path d="M12 15.4h.01"/></symbol>
+    <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 6.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h.5"/></symbol>
+  </svg>
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <header class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg class="mark"><use href="#i-logo"/></svg>
+        </div>
+        <div class="brand-text">
+          <strong>LAN Messenger Pro</strong>
+          <span data-i18n="brandSub">پیام‌رسان رمزنگاری‌شدهٔ شبکهٔ محلی</span>
+        </div>
+        <button class="icon-btn" id="btn-settings" data-i18n-title="settings" aria-label="settings">
+          <svg class="icon"><use href="#i-settings"/></svg>
+        </button>
+      </header>
+
+      <div class="me-card">
+        <div class="avatar avatar--me" id="me-avatar"><span>LM</span></div>
+        <div class="me-text">
+          <strong id="me-name">…</strong>
+          <span id="me-status-text" class="muted">…</span>
+        </div>
+        <button class="status-chip" id="btn-status" data-i18n-title="changeStatus">
+          <span class="dot"></span>
+        </button>
+      </div>
+
+      <div class="search">
+        <svg class="icon"><use href="#i-search"/></svg>
+        <input id="search" type="search" data-i18n-placeholder="searchPlaceholder" autocomplete="off" />
+        <kbd>/</kbd>
+      </div>
+
+      <div class="list-head">
+        <span data-i18n="chats">گفت‌وگوها</span>
+        <span class="pill" id="online-count">0</span>
+      </div>
+
+      <div class="conv-list" id="conv-list" role="listbox" aria-label="conversations"></div>
+
+      <footer class="sidebar-foot">
+        <div class="net-line" id="net-info">
+          <span class="dot dot--ok"></span>
+          <span id="net-text">…</span>
+        </div>
+        <div class="net-line net-line--sec">
+          <svg class="icon icon--xs"><use href="#i-shield"/></svg>
+          <span data-i18n="encryptedLine">TLS 1.3 · هویت دستگاه Ed25519</span>
+        </div>
+      </footer>
+    </aside>
+
+    <main class="chat" id="chat">
+      <section class="empty-state" id="empty-state">
+        <div class="empty-art" aria-hidden="true">
+          <svg class="mark"><use href="#i-logo"/></svg>
+        </div>
+        <h1 id="empty-title">به LAN Messenger Pro خوش آمدید</h1>
+        <p id="empty-copy">همکاران شما به‌صورت خودکار در شبکه پیدا می‌شوند. یک گفت‌وگو را انتخاب کنید.</p>
+        <div class="empty-hints" id="empty-hints"></div>
+      </section>
+
+      <section class="chat-shell" id="chat-shell" hidden>
+        <header class="chat-head">
+          <button class="icon-btn back" id="btn-back" data-i18n-title="back" aria-label="back">
+            <svg class="icon"><use href="#i-arrow"/></svg>
+          </button>
+          <div class="avatar" id="peer-avatar"><span>?</span></div>
+          <div class="chat-who">
+            <strong id="peer-name">…</strong>
+            <span id="peer-sub" class="muted">…</span>
+          </div>
+          <button class="icon-btn" id="btn-peer-info" data-i18n-title="peerInfo" aria-label="peer info">
+            <svg class="icon"><use href="#i-info"/></svg>
+          </button>
+        </header>
+
+        <div class="trust-bar" id="trust-bar" hidden>
+          <svg class="icon" id="trust-icon"><use href="#i-shield-alert"/></svg>
+          <div class="trust-text">
+            <strong id="trust-title">…</strong>
+            <span id="trust-sub">…</span>
+          </div>
+          <div class="trust-actions">
+            <button type="button" class="mini-btn primary" id="btn-trust-approve" data-i18n="deviceApprove">تأیید دستگاه</button>
+            <button type="button" class="mini-btn" id="btn-trust-block" data-i18n="deviceBlock">مسدود کردن</button>
+          </div>
+        </div>
+
+        <div class="messages" id="messages" tabindex="0"></div>
+
+        <div class="typing-line" id="typing-line" hidden>
+          <span class="typing-dots"><i></i><i></i><i></i></span>
+          <span id="typing-text"></span>
+        </div>
+
+        <form class="composer" id="composer" autocomplete="off">
+          <button type="button" class="icon-btn" id="btn-attach" data-i18n-title="attach" aria-label="attach">
+            <svg class="icon"><use href="#i-clip"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="btn-emoji" data-i18n-title="emoji" aria-label="emoji">
+            <svg class="icon"><use href="#i-smile"/></svg>
+          </button>
+          <textarea id="input" rows="1" data-i18n-placeholder="messagePlaceholder"></textarea>
+          <button type="submit" class="send-btn" id="btn-send" data-i18n-title="send" aria-label="send">
+            <svg class="icon"><use href="#i-send"/></svg>
+          </button>
+        </form>
+        <input type="file" id="file-input" multiple hidden />
+        <div class="drop-overlay" id="drop-overlay" hidden>
+          <div class="drop-card">
+            <div class="drop-icon"><svg class="icon"><use href="#i-folder"/></svg></div>
+            <strong data-i18n="dropTitle">فایل یا پوشه را رها کنید</strong>
+            <span data-i18n="dropHint">برای ارسال در همین گفت‌وگو، فایل‌ها و پوشه‌ها را اینجا رها کنید. ساختار پوشه‌ها حفظ می‌شود.</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="settings-modal" hidden>
+    <div class="modal-card">
+      <header class="modal-head">
+        <h2 data-i18n="settings">تنظیمات</h2>
+        <button class="icon-btn" id="btn-close-settings" data-i18n-title="close" aria-label="close">
+          <svg class="icon"><use href="#i-close"/></svg>
+        </button>
+      </header>
+      <div class="modal-body">
+        <nav class="tabs" id="settings-tabs">
+          <button class="tab active" data-tab="general" data-i18n="tabGeneral">عمومی</button>
+          <button class="tab" data-tab="network" data-i18n="tabNetwork">شبکه</button>
+          <button class="tab" data-tab="security" data-i18n="tabSecurity">امنیت</button>
+          <button class="tab" data-tab="notifications" data-i18n="tabNotifications">اعلان‌ها</button>
+          <button class="tab" data-tab="about" data-i18n="tabAbout">درباره</button>
+        </nav>
+        <div class="panes">
+          <div class="pane active" data-pane="general">
+            <label class="field"><span data-i18n="displayName">نام نمایشی</span><input id="f-name" maxlength="32" /></label>
+            <label class="field"><span data-i18n="statusMessage">پیام وضعیت</span><input id="f-message" maxlength="120" /></label>
+            <div class="field-row">
+              <label class="field"><span data-i18n="status">وضعیت</span>
+                <select id="f-status">
+                  <option value="online" data-i18n="statusOnline">آنلاین</option>
+                  <option value="away" data-i18n="statusAway">غایب</option>
+                  <option value="busy" data-i18n="statusBusy">مشغول</option>
+                  <option value="invisible" data-i18n="statusInvisible">نامرئی</option>
+                </select>
+              </label>
+              <label class="field"><span data-i18n="language">زبان</span>
+                <select id="f-lang"><option value="fa">فارسی</option><option value="en">English</option></select>
+              </label>
+            </div>
+            <label class="field"><span data-i18n="theme">پوسته</span>
+              <select id="f-theme">
+                <option value="dark" data-i18n="themeDark">تیره</option>
+                <option value="light" data-i18n="themeLight">روشن</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="pane" data-pane="network">
+            <p class="hint" data-i18n="networkHint">همهٔ همکاران روی همان VLAN و با همان «کانال» به‌صورت خودکار پیدا می‌شوند. نیازی به IP نیست.</p>
+            <label class="field"><span data-i18n="channel">کانال شبکه</span><input id="f-channel" maxlength="48" /></label>
+            <div class="field-row">
+              <label class="field"><span data-i18n="tcpPort">پورت پیام‌رسان</span><input id="f-tcp-port" type="number" min="1024" max="65000" /></label>
+              <label class="field"><span data-i18n="discoveryPort">پورت کشف</span><input id="f-discovery-port" type="number" min="1024" max="65000" /></label>
+            </div>
+            <label class="switch"><input type="checkbox" id="f-discovery" /><span data-i18n="discoveryEnabled">کشف خودکار همتاها</span></label>
+            <label class="switch"><input type="checkbox" id="f-auto-accept" /><span data-i18n="autoAcceptFiles">پذیرش خودکار فایل‌ها</span></label>
+            <div class="field">
+              <span data-i18n="downloadDir">پوشه دریافت فایل</span>
+              <div class="folder-row">
+                <input id="f-download-dir" dir="ltr" />
+                <button type="button" class="btn" id="btn-pick-download" data-i18n="browse">انتخاب…</button>
+                <button type="button" class="btn" id="btn-open-download" data-i18n="openFolder">باز کردن</button>
+              </div>
+              <small class="hint hint--inline" data-i18n="folderHint">برای هر فرستنده یک پوشه و برای هر ارسال، پوشه‌ای با تاریخ و ساعت ساخته می‌شود.</small>
+            </div>
+            <div class="net-stats" id="net-stats"></div>
+          </div>
+
+          <div class="pane" data-pane="security">
+            <p class="hint" data-i18n="securityHint">هر دستگاه یک کلید Ed25519 دارد و ارتباط‌ها با TLS 1.3 رمزنگاری می‌شوند. بار اول که دستگاهی پیدا می‌شود باید آن را تأیید کنید؛ اگر کلید یک دستگاه شناخته‌شده عوض شود، تا تأیید دوباره هیچ پیامی رد و بدل نمی‌شود.</p>
+            <div class="field">
+              <span data-i18n="myFingerprint">اثرانگشت این دستگاه</span>
+              <div class="folder-row">
+                <input id="f-fingerprint" dir="ltr" spellcheck="false" readonly />
+                <button type="button" class="btn" id="btn-copy-fingerprint" data-i18n="copy">کپی</button>
+              </div>
+              <small class="hint hint--inline" data-i18n="fingerprintHint">این رشته را با همکار خود مقایسه کنید؛ اگر یکسان بود، دستگاه درست را تأیید می‌کنید.</small>
+            </div>
+            <div class="list-head list-head--inline">
+              <span data-i18n="devices">دستگاه‌های شناخته‌شده</span>
+              <button class="icon-btn" id="btn-refresh-devices" data-i18n-title="refresh" aria-label="refresh">
+                <svg class="icon"><use href="#i-refresh"/></svg>
+              </button>
+            </div>
+            <div class="device-list" id="device-list"></div>
+          </div>
+
+          <div class="pane" data-pane="notifications">
+            <label class="switch"><input type="checkbox" id="f-notify" /><span data-i18n="notifyOn">اعلان پیام جدید</span></label>
+            <label class="switch"><input type="checkbox" id="f-sound" /><span data-i18n="soundOn">صدای اعلان</span></label>
+            <div class="field sound-field">
+              <span data-i18n="soundTone">آهنگ صدای اعلان</span>
+              <div class="folder-row sound-row">
+                <select id="f-sound-tone">
+                  <option value="1" data-i18n="soundSoft">دینگ ملایم</option>
+                  <option value="2" data-i18n="soundMarimba">ماریمبا</option>
+                  <option value="3" data-i18n="soundCrystal">کریستالی</option>
+                  <option value="5" data-i18n="soundDouble">زنگ دوتایی</option>
+                  <option value="6" data-i18n="soundClassic">کلاسیک پیام‌رسان</option>
+                </select>
+              </div>
+              <small class="hint hint--inline" data-i18n="soundToneHint">با انتخاب هر صدا همان لحظه پخش می‌شود؛ صدای پیام تازه فقط وقتی پنجره بسته یا مینیمایز باشد پخش می‌شود.</small>
+            </div>
+            <label class="switch"><input type="checkbox" id="f-hide-offline" /><span data-i18n="hideOffline">پنهان‌کردن کاربران آفلاین</span></label>
+            <label class="switch"><input type="checkbox" id="f-autostart" /><span data-i18n="startWithWindows">اجرای خودکار با ویندوز</span></label>
+            <p class="hint" data-i18n="notifyHint">اعلان‌ها فقط روی همین رایانه نمایش داده می‌شوند.</p>
+          </div>
+
+          <div class="pane" data-pane="about">
+            <div class="about">
+              <div class="logo logo--lg" aria-hidden="true">
+                <svg class="mark"><use href="#i-logo"/></svg>
+              </div>
+              <h3>LAN Messenger Pro</h3>
+              <p class="muted" id="about-version">…</p>
+              <p class="muted" id="about-network">…</p>
+              <p class="about-copy" data-i18n="aboutCopy">پیام‌رسان سبک و بدون سرور برای شبکه‌های محلی و VLAN. ارتباط فقط در همان شبکه انجام می‌شود و با TLS 1.3 رمزنگاری می‌شود.</p>
+              <p class="muted about-legal" data-i18n="aboutLegal">نرم‌افزار اختصاصی و خصوصی. همهٔ حقوق محفوظ است.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="modal-foot">
+        <button class="btn ghost" id="btn-clear" data-i18n="clearHistory">پاک‌کردن تاریخچه</button>
+        <div class="spacer"></div>
+        <button class="btn primary" id="btn-save-settings" data-i18n="save">ذخیره</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal modal--top" id="folder-modal" hidden>
+    <div class="modal-card folder-picker">
+      <header class="modal-head">
+        <h2 data-i18n="chooseFolder">انتخاب پوشه</h2>
+        <button class="icon-btn" id="btn-close-folder" data-i18n-title="close" aria-label="close">
+          <svg class="icon"><use href="#i-close"/></svg>
+        </button>
+      </header>
+      <div class="folder-bar">
+        <button class="icon-btn" id="btn-folder-up" data-i18n-title="folderUp" aria-label="up">
+          <svg class="icon"><use href="#i-up"/></svg>
+        </button>
+        <input id="folder-path" dir="ltr" spellcheck="false" autocomplete="off" />
+        <button class="btn" id="btn-folder-go" data-i18n="go">برو</button>
+      </div>
+      <div class="folder-list" id="folder-list" role="listbox"></div>
+      <div class="folder-new">
+        <input id="folder-new-name" maxlength="64" data-i18n-placeholder="newFolderName" placeholder="نام پوشه جدید" />
+        <button class="btn" id="btn-folder-new" data-i18n="newFolder">پوشه جدید</button>
+      </div>
+      <footer class="modal-foot">
+        <button class="btn ghost" id="btn-folder-cancel" data-i18n="cancel">انصراف</button>
+        <div class="spacer"></div>
+        <button class="btn primary" id="btn-folder-choose" data-i18n="chooseThisFolder">انتخاب این پوشه</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal" id="peer-modal" hidden>
+    <div class="modal-card modal-card--sm">
+      <header class="modal-head">
+        <h2 data-i18n="peerInfo">اطلاعات همکار</h2>
+        <button class="icon-btn" id="btn-close-peer" data-i18n-title="close" aria-label="close">
+          <svg class="icon"><use href="#i-close"/></svg>
+        </button>
+      </header>
+      <div class="modal-body peer-body" id="peer-body"></div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="/static/js/i18n.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
