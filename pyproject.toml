@@ -1,36 +1,81 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "lan-messenger-pro"
+name = "lanmessenger-pro"
 version = "2.0.0"
-description = "Serverless, encrypted LAN messenger for Windows"
-requires-python = ">=3.11"
-dependencies = ["cryptography>=42.0.0,<46"]
-classifiers = ["Private :: Do Not Upload"]
+description = "LAN Messenger Pro - a zero-configuration, serverless, encrypted messenger for local networks and VLANs."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "LAN Messenger Pro" }]
+keywords = ["lan", "messenger", "vlan", "chat", "serverless", "offline", "intranet"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Win32 (MS Windows)",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Communications :: Chat",
+    "Topic :: Internet",
+]
+dependencies = [
+    "cryptography>=42.0.0,<46",
+]
+
+[project.optional-dependencies]
+build = ["pyinstaller>=6.6,<7"]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.5",
+    "mypy>=1.10",
+]
+
+[project.urls]
+Homepage = "https://github.com/mahdi7631010proton/LANMessengerPro"
+Repository = "https://github.com/mahdi7631010proton/LANMessengerPro"
+Issues = "https://github.com/mahdi7631010proton/LANMessengerPro/issues"
+
+[project.scripts]
+lanmessengerpro = "lanmessenger.launcher:main"
 
 [tool.setuptools]
-packages = ["softrose", "softrose.net"]
+packages = ["lanmessenger", "lanmessenger.net"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+lanmessenger = [
+    "web/*.html",
+    "web/*.svg",
+    "web/css/*.css",
+    "web/js/*.js",
+    "web/sounds/*.wav",
+]
 
 [tool.pytest.ini_options]
+minversion = "8.0"
 testpaths = ["tests"]
-asyncio_mode = "auto"
-filterwarnings = ["ignore::DeprecationWarning"]
 addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]
 
 [tool.ruff]
-line-length = 120
-target-version = "py311"
-exclude = ["build", "dist", "softrose/web"]
+line-length = 100
+target-version = "py39"
+extend-exclude = ["build", "dist", ".venv", "build-setup"]
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I"]
+select = ["E", "F", "W", "I", "UP", "B"]
 ignore = ["E501"]
 
 [tool.mypy]
-python_version = "3.11"
+python_version = "3.9"
 ignore_missing_imports = true
 warn_unused_ignores = true
-check_untyped_defs = false
-exclude = "(build|dist|tests)"
+exclude = "(build|dist|\\.venv|build-setup)/"
