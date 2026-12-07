@@ -6,10 +6,17 @@ import ssl
 
 import pytest
 
-from softrose.net.identity import (DeviceIdentity, crypto_available,
-                                   pretty_fingerprint, short_code)
+from lanmessenger.net.identity import (
+    DeviceIdentity,
+    crypto_available,
+    pretty_fingerprint,
+    short_code,
+)
 
-pytestmark = pytest.mark.skipif(not crypto_available(), reason="cryptography is not installed")
+pytestmark = pytest.mark.skipif(
+    not crypto_available(),
+    reason="cryptography is not installed",
+)
 
 
 def test_identity_is_created_and_reused(tmp_path):
@@ -24,7 +31,7 @@ def test_identity_is_created_and_reused(tmp_path):
 def test_fingerprint_and_id_shapes(tmp_path):
     identity = DeviceIdentity(tmp_path / "identity")
     assert len(identity.fingerprint) == 64
-    int(identity.fingerprint, 16)  # must be hex
+    int(identity.fingerprint, 16)
     assert len(identity.device_id) == 32
 
 
@@ -78,7 +85,7 @@ def test_tls_contexts_require_tls13(tmp_path):
     identity = DeviceIdentity(tmp_path / "identity")
     try:
         server = identity.server_context()
-    except ssl.SSLError as exc:  # OpenSSL build without Ed25519 certificates
+    except ssl.SSLError as exc:
         pytest.skip("this OpenSSL cannot load an Ed25519 certificate: %s" % exc)
     assert server.minimum_version == ssl.TLSVersion.TLSv1_3
     assert identity.client_context().minimum_version == ssl.TLSVersion.TLSv1_3
