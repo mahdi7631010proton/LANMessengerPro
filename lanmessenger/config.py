@@ -18,9 +18,18 @@ APP_VERSION = "2.0.0"
 PROTOCOL_VERSION = 2
 BROADCAST_CONV = "broadcast"
 
+# Environment variables that override the data folder, checked in this order.
+# The last two are kept only so older shortcuts and test setups keep working.
+HOME_ENV_VARS = ("LMP_HOME", "LANMESSENGERPRO_HOME", "LANMSGR_HOME", "SOFTROSE_HOME")
+
 
 def data_dir() -> Path:
-    override = os.environ.get("LANMSGR_HOME") or os.environ.get("SOFTROSE_HOME")
+    override = ""
+    for name in HOME_ENV_VARS:
+        value = os.environ.get(name, "").strip()
+        if value:
+            override = value
+            break
     if override:
         path = Path(override).expanduser()
     else:
