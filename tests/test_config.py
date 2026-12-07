@@ -2,8 +2,15 @@
 
 from __future__ import annotations
 
-from softrose.config import (APP_NAME, APP_SLUG, APP_VERSION, PROTOCOL_VERSION,
-                             Config, data_dir, identity_dir)
+from lanmessenger.config import (
+    APP_NAME,
+    APP_SLUG,
+    APP_VERSION,
+    PROTOCOL_VERSION,
+    Config,
+    data_dir,
+    identity_dir,
+)
 
 
 def test_branding_is_lan_messenger_pro():
