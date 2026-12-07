@@ -7,7 +7,7 @@ import struct
 
 import pytest
 
-from softrose.net import proto
+from lanmessenger.net import proto
 
 
 def reader_with(data: bytes) -> asyncio.StreamReader:
