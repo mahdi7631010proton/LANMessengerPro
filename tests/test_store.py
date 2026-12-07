@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import time
 
-from softrose.store import SCHEMA_VERSION, Store
+from lanmessenger.store import SCHEMA_VERSION, Store
 
 
 def make_store(tmp_path) -> Store:
@@ -19,8 +19,15 @@ def test_schema_version_is_current(tmp_path):
 
 def test_message_roundtrip(tmp_path):
     store = make_store(tmp_path)
-    message = store.add_message({"conv": "peer1", "text": "hello", "direction": "out",
-                                 "state": "pending", "meta": {"tid": "t1"}})
+    message = store.add_message(
+        {
+            "conv": "peer1",
+            "text": "hello",
+            "direction": "out",
+            "state": "pending",
+            "meta": {"tid": "t1"},
+        }
+    )
     stored = store.get_message(message["id"])
     assert stored["text"] == "hello"
     assert stored["meta"]["tid"] == "t1"
@@ -29,7 +36,9 @@ def test_message_roundtrip(tmp_path):
 
 def test_state_only_moves_forward(tmp_path):
     store = make_store(tmp_path)
-    message = store.add_message({"conv": "peer1", "text": "x", "direction": "out", "state": "pending"})
+    message = store.add_message(
+        {"conv": "peer1", "text": "x", "direction": "out", "state": "pending"}
+    )
     assert store.update_state([message["id"]], "sent") == [message["id"]]
     assert store.update_state([message["id"]], "pending") == []
     assert store.update_state([message["id"]], "read") == [message["id"]]
@@ -38,13 +47,17 @@ def test_state_only_moves_forward(tmp_path):
 
 def test_read_message_cannot_be_marked_failed(tmp_path):
     store = make_store(tmp_path)
-    message = store.add_message({"conv": "p", "text": "x", "direction": "out", "state": "read"})
+    message = store.add_message(
+        {"conv": "p", "text": "x", "direction": "out", "state": "read"}
+    )
     assert store.update_state([message["id"]], "failed") == []
 
 
 def test_edit_keeps_the_previous_text(tmp_path):
     store = make_store(tmp_path)
-    message = store.add_message({"conv": "p", "text": "first", "direction": "out", "kind": "text"})
+    message = store.add_message(
+        {"conv": "p", "text": "first", "direction": "out", "kind": "text"}
+    )
     updated = store.update_text(message["id"], "second", time.time(), "out")
     assert updated["text"] == "second"
     history = store.edit_history(message["id"])
@@ -53,7 +66,9 @@ def test_edit_keeps_the_previous_text(tmp_path):
 
 def test_edit_refuses_the_wrong_direction(tmp_path):
     store = make_store(tmp_path)
-    message = store.add_message({"conv": "p", "text": "first", "direction": "out", "kind": "text"})
+    message = store.add_message(
+        {"conv": "p", "text": "first", "direction": "out", "kind": "text"}
+    )
     assert store.update_text(message["id"], "hack", time.time(), "in") is None
 
 
@@ -96,7 +111,9 @@ def test_trust_record_lifecycle(tmp_path):
 
 def test_rekey_peer_moves_history(tmp_path):
     store = make_store(tmp_path)
-    store.upsert_peer({"id": "old", "name": "PC", "ip": "10.0.0.5", "status": "online", "port": 45900})
+    store.upsert_peer(
+        {"id": "old", "name": "PC", "ip": "10.0.0.5", "status": "online", "port": 45900}
+    )
     store.add_message({"conv": "old", "from_id": "old", "text": "hi", "direction": "in"})
     store.rekey_peer("old", "new")
     assert store.messages("old") == []
@@ -107,7 +124,9 @@ def test_rekey_peer_moves_history(tmp_path):
 
 def test_prune_removes_only_old_messages(tmp_path):
     store = make_store(tmp_path)
-    store.add_message({"conv": "p", "text": "old", "direction": "in", "ts": time.time() - 400 * 86400})
+    store.add_message(
+        {"conv": "p", "text": "old", "direction": "in", "ts": time.time() - 400 * 86400}
+    )
     store.add_message({"conv": "p", "text": "new", "direction": "in"})
     assert store.prune(365) == 1
     remaining = store.messages("p")
