@@ -14,6 +14,7 @@ def isolated_home(tmp_path, monkeypatch):
     monkeypatch.setenv("HOME", str(home))
     monkeypatch.setenv("USERPROFILE", str(home))
     monkeypatch.setenv("APPDATA", str(home / "AppData"))
-    monkeypatch.setenv("LANMSGR_HOME", str(tmp_path / "data"))
-    monkeypatch.delenv("SOFTROSE_HOME", raising=False)
+    monkeypatch.setenv("LMP_HOME", str(tmp_path / "data"))
+    for legacy in ("LANMESSENGERPRO_HOME", "LANMSGR_HOME", "SOFTROSE_HOME"):
+        monkeypatch.delenv(legacy, raising=False)
     return home
