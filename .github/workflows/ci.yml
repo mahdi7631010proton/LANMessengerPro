@@ -34,7 +34,7 @@ jobs:
 
       - name: Type check
         continue-on-error: true
-        run: mypy softrose
+        run: mypy lanmessenger
 
       - name: Tests
         run: pytest
